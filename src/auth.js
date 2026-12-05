@@ -8,7 +8,7 @@ const email = z
   .trim()
   .max(254)
   .transform((s) => s.toLowerCase());
-const password = z.string().min(10).max(256);
+const password = z.string().min(8).max(256);
 const account = { name: label, email, password };
 const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
 const cookie = 'clubhive_session';
