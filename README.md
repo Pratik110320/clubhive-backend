@@ -1,12 +1,3 @@
-# clubhive-backend
-Backend for ClubHive – Club Management Application
+# ClubHive backend
 
-## Run
-
-```bash
-npm install
-npm start
-```
-
-The server listens on port `3000` by default. Set the `PORT` environment
-variable to use a different port. `GET /` returns a basic status response.
+Express 5 REST API for a single college. MongoDB stores accounts, sessions, club assignments, event approvals, bookings, attendance, and student activities. The original `GET /` endpoint remains available before database setup.
