@@ -61,8 +61,6 @@ async function seed(db) {
     queued_at: new Date(),
   });
   await db.set('events', live.id, { confirmed: 1, newcomers: 1 });
-  await db.insert('offers', { club_id: p.id, club_name: p.name, skill: 'event photography' });
-  await db.insert('needs', { event_id: workshop.id, club_id: c.id, skill: 'event photography' });
   await db.insert('resources', { owner_club_id: p.id, owner_name: p.name, name: 'Tripod' });
   await db.set('settings', 'schema_v1', { demo_seeded: true });
   return 'Seeded faculty, coding, photo and student accounts at @clubhive.test.';
