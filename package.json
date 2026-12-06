@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "node --test",
+    "test": "node --env-file=.env --test",
+    "test:atlas": "node --env-file=.env --test",
     "migrate": "node scripts/database.js migrate",
     "seed": "node scripts/database.js seed",
     "admin": "node scripts/database.js admin"
