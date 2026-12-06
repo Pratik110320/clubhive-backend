@@ -51,7 +51,6 @@ class Store {
     return new Map(docs.map((doc) => [doc.id, doc]));
   }
   async insert(name, fields) {
-    // Allocate outside the business transaction so unrelated writes only contend for a single atomic increment.
     const seq = await this.c('counters').findOneAndUpdate(
       { _id: name },
       { $inc: { value: 1 } },

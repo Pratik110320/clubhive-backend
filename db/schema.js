@@ -119,31 +119,6 @@ const schema = {
       ),
     ],
   ),
-  handover: model(
-    {
-      _id: integer,
-      club_id: integer,
-      kind: choice('task', 'contact', 'note'),
-      body: string,
-      author_id: integer,
-      done: bool,
-      created_at: date,
-    },
-    [index({ club_id: 1, _id: -1 })],
-  ),
-  offers: model({ _id: integer, club_id: integer, skill: string }, [
-    unique({ club_id: 1, skill: 1 }),
-    index({ skill: 1, club_id: 1 }),
-  ]),
-  needs: model({ _id: integer, event_id: integer, skill: string }, [
-    unique({ event_id: 1, skill: 1 }),
-    index({ skill: 1 }),
-    index({ club_id: 1 }),
-  ]),
-  collaborations: model(
-    { _id: integer, need_id: integer, partner_id: integer, host_accepted: bool, partner_accepted: bool },
-    [unique({ need_id: 1, partner_id: 1 })],
-  ),
   demands: model(
     {
       _id: integer,
