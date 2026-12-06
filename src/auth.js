@@ -94,4 +94,4 @@ function authRoutes(router) {
     res.clearCookie(cookie, cookieOptions()).sendStatus(204);
   });
 }
-module.exports = { identify, authRoutes, createAccount, account };
+module.exports = { identify, authRoutes, createAccount, account, hashPassword, email, password };
